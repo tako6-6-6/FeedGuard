@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FeedGuard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+    <div class="MVP" id="MVP">
+        <header class="top_space">
+            <div class="app_logo">
+                <img class="shield_logo" src="../image/logos/feedguard-logo.svg" alt="FeedGuard Logo">
+            </div>
+            <div class="text_box_1">
+                <h1 class="app_name">FREEGUARD</h1>
+                <p class="app_tagline">One space to hold them all. Zero feeds to bind you.</p>
+            </div>
+
+        </header>
+        <!-- left navigation panel + filters--> 
+         <nav class="nav_1" id="nav_1">
+            <div class="nav_filters" id="nav_filters"></div>
+            <div class="nav_buttons">
+                <button class="nav_item" id="btn_simulation" type="button">
+                    <span class="nav_icon" id="icon_simulation"></span>
+                    <span class="nav_label">Simulate test message</span>
+                </button>
+                <button class="nav_settings" id="settings_btn" type="button" aria-label="Settings"></button>
+            </div>
+         </nav>
+
+         <!-- Conversation list -->
+      <aside class="list_panel" id="listPanel">
+        <div class="search_box">
+          <span class="search_icon" id="searchIcon"></span>
+          <input type="text" id="searchInput" placeholder="Search conversations..." autocomplete="off">
+        </div>
+        <ul class="chat_list" id="chatList"></ul>
+      </aside>
+      <!-- Open conversation -->
+      <section class="chat_panel" id="chatPanel">
+        <header class="chat_header">
+          <button class="back_btn" id="backBtn" type="button" aria-label="Back to conversations"></button>
+          <div class="chat_header_info" id="chatHeaderInfo"></div>
+          <div class="chat_actions">
+            <button class="icon_btn" id="videoBtn" type="button" aria-label="Video call"></button>
+            <button class="icon_btn" id="moreBtn" type="button" aria-label="More options"></button>
+          </div>
+        </header>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="composer">
+          <button class="icon_btn" id="cameraBtn" type="button" aria-label="Camera"></button>
+          <button class="icon_btn tooltip_btn" id="photoBtn" type="button" data-tooltip="Send photo from device" aria-label="Send photo from device"></button>
+          <input type="file" id="photoInput" accept="image/*" hidden>
+          <div class="composer_field">
+            <input type="text" id="messageInput" placeholder="Type message..." autocomplete="off">
+            <button class="icon_btn" id="attachBtn" type="button" aria-label="Attach file"></button>
+          </div>
+          <button class="send_btn" id="sendBtn" type="button" aria-label="Send message"></button>
+        </div>
+      </section>
+
+    </div>
+
+
+
+
+</body>
+</html>
