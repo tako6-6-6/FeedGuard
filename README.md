@@ -1,5 +1,4 @@
 # FeedGuard
-
 #### One space to hold them all. Zero feeds to bind you.
 
 ---
@@ -20,11 +19,11 @@ Inspired by the omnichannel ticketing tools customer support specialists use. I 
 
 ### Key features
 
-- Unified inbox ** View and reply to messages in one chronological feed
-- No feed architecture ** No stories, reels, explore pages.
-- Live demo simulator ** Includes a built in message simulator to test real time cross platform delivery.
+- Unified inbox - View and reply to messages in one chronological feed
+- No feed architecture - No stories, reels, explore pages.
+- Live demo simulator - Includes a built in message simulator to test real time cross platform delivery.
 
-## Live demo
+### Live demo
 
 
 
