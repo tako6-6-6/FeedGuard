@@ -336,6 +336,9 @@ body {
   height: 12px;
   padding: 0;
 }
+.nav_item.active .rail-badge {
+  border-color: var(--bg-active);
+}
 
 .tag-telegram { background: var(--color-telegram); }
 .tag-instagram { background: var(--color-instagram); }
