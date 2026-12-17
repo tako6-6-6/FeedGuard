@@ -450,6 +450,10 @@ body {
   color: var(--text-muted);
   border-radius: var(--radius-sm);
 }
+.chat_item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
 
 .icon_btn:hover,
 .icon_btn.active {
