@@ -39,8 +39,14 @@ function isChatOpen(conv) {
 function setFilter(key) {
   state.filter = key;
   renderRail();
-  renderChips();
   renderChatList();
+}
+function moveToTop(conv) {
+  var i = conversations.indexOf(conv);
+  if (i > 0) {
+    conversations.splice(i, 1);
+    conversations.unshift(conv);
+  }
 }
 
 function openConversation(id) {
@@ -85,8 +91,10 @@ function sendMessage() {
   }
 
   conv.messages.push({ from: 'me', text: text, time: getCurrentTime() });
+  conv.typing = false;
+  moveToTop(conv);
   input.value = '';
-
+  
   renderChatList();
   renderMessages();
 }
@@ -97,12 +105,17 @@ function sendPhoto(file) {
     return;
   }
 
-  var imageUrl = URL.createObjectURL(file);
-  conv.messages.push({ from: 'me', text: '', image: imageUrl, time: getCurrentTime() });
+   var reader = new FileReader();
+  reader.onload = function () {
+    conv.messages.push({ from: 'me', text: '', image: reader.result, time: getCurrentTime() });
+    moveToTop(conv);
 
   renderChatList();
   renderMessages();
+};
+reader.readAsDataURL(file);
 }
+
 
 // Pretend that a new message arrived from a random person
 function simulateMessage() {
@@ -111,6 +124,7 @@ function simulateMessage() {
   var textIndex = Math.floor(Math.random() * TEST_MESSAGES.length);
 
   conv.messages.push({ from: 'them', text: TEST_MESSAGES[textIndex], time: getCurrentTime() });
+  moveToTop(conv);
   conv.typing = false;
 
   if (!isChatOpen(conv)) {
@@ -127,16 +141,36 @@ function bindEvents() {
       setFilter(button.getAttribute('data-filter'));
     }
   };
+    window.addEventListener('resize', function () {
+     if (!isMobile()) {
+      var mvp = getMvpElement();
+      if (mvp){
+        mvp.classList.remove('show_chat');
+      }
+      
+     if (!state.activeId && conversations.length >0) {
+      state.activeId = conversations[0].id;
+    }
+    renderAll();
+  }
+});
+   document.getElementById('chatList').addEventListener('keydown', function (event) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    var item = event.target.closest('.chat_item');
+    if (item) {
+      event.preventDefault();
+      openConversation(item.getAttribute('data-id'));
+     }
+   }
+});
+ 
 
   var navFilters = document.getElementById('nav_filters');
   if (navFilters) {
     navFilters.addEventListener('click', filterHandler);
   }
 
-  var mobileFilters = document.getElementById('mobileFilters');
-  if (mobileFilters) {
-    mobileFilters.addEventListener('click', filterHandler);
-  }
+
 
   // Conversation list
   document.getElementById('chatList').addEventListener('click', function (event) {
@@ -173,12 +207,6 @@ function bindEvents() {
   if (simulateBtn) {
     simulateBtn.addEventListener('click', simulateMessage);
   }
-
-  var fabBtn = document.getElementById('fabBtn');
-  if (fabBtn) {
-    fabBtn.addEventListener('click', simulateMessage);
-  }
-
   // back to the list
   document.getElementById('backBtn').addEventListener('click', closeConversation);
 }
