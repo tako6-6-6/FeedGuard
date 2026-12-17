@@ -58,7 +58,7 @@ function renderChatList() {
   if (!listBox) {
     return;
   }
-
+  
   var list = getFilteredConversations();
   var html = '';
 
@@ -85,7 +85,7 @@ function renderChatList() {
     }
 
     html = html +
-      '<li class="chat_item' + activeClass + '" data-id="' + conv.id + '">' +
+      '<li class="chat_item' + activeClass + '" data-id="' + conv.id + '" tabindex="0" role="button">' +
         '<div class="avatar_wrap">' +
           renderAvatar(conv, '') +
           '<span class="platform_dot" style="background:var(--color-' + conv.platform + ')">' + ICONS[conv.platform] + '</span>' +
@@ -188,7 +188,7 @@ function renderMessages() {
 // Redraw everything
 function renderAll() {
   renderRail();
-  renderChips();
+
   renderChatList();
   renderChatHeader();
   renderMessages();
