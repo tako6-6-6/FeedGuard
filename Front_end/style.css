@@ -261,11 +261,11 @@ body {
   border-radius: 50%;
 }
 
-.chat_item.active .platform-dot {
+.chat_item.active .platform_dot {
   border-color: var(--bg-active);
 }
 
-.platform-dot svg {
+.platform_dot svg {
   width: 10px;
   height: 10px;
 }
@@ -309,6 +309,32 @@ body {
   font-weight: 600;
   color: #fff;
   border-radius: 5px;
+}
+.rail-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  background: var(--unread);
+  border: 2px solid var(--bg-nav);
+  border-radius: 9px;
+}
+.rail-badge.dot {
+  top: -2px;
+  right: -2px;
+  min-width: 0;
+  width: 12px;
+  height: 12px;
+  padding: 0;
 }
 
 .tag-telegram { background: var(--color-telegram); }
