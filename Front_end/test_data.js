@@ -9,10 +9,10 @@ var PLATFORMS = {
 
 //media filters
 var FILTERS = [
-  { key: 'all', label: 'All Messages', chipLabel: 'All', icon: 'inbox' },
-  { key: 'telegram', label: 'Telegram', chipLabel: 'Telegram', icon: 'telegram' },
-  { key: 'instagram', label: 'Instagram', chipLabel: 'Instagram', icon: 'instagram' },
-  { key: 'messenger', label: 'FB Messenger', chipLabel: 'FB Messenger', icon: 'messenger' }
+  { key: 'all', label: 'All Messages', icon: 'inbox' },
+  { key: 'telegram', label: 'Telegram',icon: 'telegram' },
+  { key: 'instagram', label: 'Instagram',  icon: 'instagram' },
+  { key: 'messenger', label: 'FB Messenger', icon: 'messenger' }
 ];
 
 var conversations = [
